@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voidkeys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!-- MediaPipe Hands + Camera utils -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+  <!-- Tone.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+</head>
+<body>
+  <div class="stage">
+
+    <!-- Camera feed (mirrored via CSS) -->
+    <video id="video" autoplay playsinline muted></video>
+
+    <!-- Hand landmark canvas overlay -->
+    <canvas id="landmark-canvas"></canvas>
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="name">Voidkeys</span>
+        <span class="sep"></span>
+        <span class="sub">C3 – C5</span>
+      </div>
+      <button class="icon-btn" id="settings-btn" aria-label="Settings">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.89 1.7 1.7 0 0 0 4.31 7.02l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Status pill (bottom right) -->
+    <div class="status" id="status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">starting…</span>
+      <span class="sep"></span>
+      <span class="fps" id="status-fps">-- FPS</span>
+    </div>
+
+    <!-- Settings bottom sheet (hidden by default) -->
+    <div class="sheet" id="settings-sheet" aria-hidden="true">
+      <div class="grip"></div>
+      <div class="row">
+        <div class="title">Settings</div>
+        <button class="close" id="settings-close">Close · Esc</button>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <div class="slider-label">Sensitivity</div>
+          <div class="slider-value" id="sensitivity-val">0.62</div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="range-input" id="sensitivity-slider" min="0" max="1" step="0.01" value="0.62">
+          <div class="track" aria-hidden="true">
+            <div class="fill" id="sensitivity-fill" style="width: 62%"></div>
+            <div class="thumb" id="sensitivity-thumb" style="left: 62%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <div class="slider-label">Volume</div>
+          <div class="slider-value" id="volume-val">−6 dB</div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="range-input" id="volume-slider" min="-40" max="0" step="1" value="-6">
+          <div class="track" aria-hidden="true">
+            <div class="fill" id="volume-fill" style="width: 85%"></div>
+            <div class="thumb" id="volume-thumb" style="left: 85%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Piano overlay (anchored to bottom) -->
+    <div class="piano-wrap">
+      <div class="piano">
+        <div class="keys" id="keys"></div>
+        <div class="bkeys" id="bkeys"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

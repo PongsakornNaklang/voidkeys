@@ -1,0 +1,13 @@
+{
+  "name": "voidkeys",
+  "version": "1.0.0",
+  "description": "Browser-based air piano using webcam and hand tracking",
+  "scripts": {
+    "start": "npx serve . -l 3000 --no-clipboard"
+  },
+  "dependencies": {
+    "@mediapipe/hands": "^0.4.1675469240",
+    "@mediapipe/camera_utils": "^0.3.1675466862",
+    "tone": "^14.7.77"
+  }
+}
